@@ -1,0 +1,1253 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WES — World Education Services Application Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --wes-green: #1c8754;
+      --wes-green-dark: #156d43;
+      --wes-teal: #0097a7;
+      --wes-purple: #6a1b9a;
+      --wes-gray-btn: #8c8c8c;
+      --wes-blue-card: #bce0fd;
+      --wes-badge-blue: #1d70b8;
+      --wes-bg: #f4f6f8;
+      --wes-charcoal: #222222;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--wes-bg);
+      color: var(--wes-charcoal);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .font-serif-wes {
+      font-family: "Playfair Display", Georgia, serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wes-card {
+      background: #ffffff;
+      border: 1px solid #e5e9ef;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Full-width desktop shell */
+    #desktop-shell {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--wes-bg);
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Persistent left sidebar on desktop (>= 900px) */
+    #desktop-sidebar {
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      #desktop-sidebar {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 280px;
+        flex-shrink: 0;
+        background: #ffffff;
+        border-right: 1px solid #e2e8f0;
+        min-height: calc(100vh - 68px);
+      }
+
+      #mobile-subbar {
+        display: none;
+      }
+    }
+
+    /* Three-line hamburger button */
+    #hamburgerBtn {
+      position: relative;
+      z-index: 25;
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+      padding: 8px;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    #mobile-subbar #hamburgerBtn {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      margin-left: -6px;
+    }
+
+    #hamburgerBtn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    #mobile-subbar #hamburgerBtn:hover {
+      background: #dcfce7;
+    }
+
+    #hamburgerBtn:active {
+      transform: scale(0.95);
+    }
+
+    #hamburgerBtn svg,
+    #hamburgerBtn svg line {
+      pointer-events: none;
+    }
+
+    /* Backdrop hidden when closed */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      z-index: 90;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    /* Slide-over navigation drawer (#navDrawer) */
+    #navDrawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 82%;
+      max-width: 340px;
+      height: 100vh;
+      height: 100dvh;
+      background: #ffffff;
+      z-index: 100;
+      transform: translateX(-105%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 8px 0 32px rgba(0, 0, 0, 0.18);
+      pointer-events: none;
+    }
+
+    #navDrawer.open {
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="desktop-shell">
+    <!-- =====================================================================
+         TOP WES HEADER BAR
+         ===================================================================== -->
+    <header class="bg-[#1c8754] text-white border-b border-[#156d43] sticky top-0 z-30">
+      <div class="max-w-[1360px] mx-auto px-4 lg:px-7 h-[68px] flex items-center justify-between gap-3">
+        <!-- Left: Hamburger Menu Button + WES Brand Mark -->
+        <div class="flex items-center space-x-3 min-w-0">
+          <button
+            id="hamburgerBtn"
+            type="button"
+            onclick="openDrawer()"
+            aria-label="Open navigation menu"
+            title="Open navigation menu"
+          >
+            <svg width="24" height="20" viewBox="0 0 28 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="1.5" y1="2.5" x2="26.5" y2="2.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <line x1="1.5" y1="11" x2="26.5" y2="11" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <line x1="1.5" y1="19.5" x2="26.5" y2="19.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onclick="switchView('dashboard')"
+            class="flex items-center space-x-3 text-left focus:outline-none cursor-pointer min-w-0"
+            aria-label="WES Dashboard Home"
+          >
+            <svg width="66" height="38" viewBox="0 0 110 62" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+              <path
+                d="M98 18C90 8 72 3 52 5C25 8 5 23 7 39C9 53 31 60 58 56C81 53 100 41 103 28"
+                stroke="white"
+                stroke-width="3.2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M16 45C27 52 44 54 62 51C84 48 101 37 103 25"
+                stroke="white"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+              <text
+                x="53"
+                y="38"
+                text-anchor="middle"
+                fill="white"
+                font-family="Georgia, serif"
+                font-weight="bold"
+                font-size="27"
+                letter-spacing="1"
+              >
+                WES
+              </text>
+            </svg>
+            <div class="leading-tight hidden sm:block">
+              <div class="text-[15px] font-semibold tracking-tight">World Education Services</div>
+              <div class="text-[11px] text-emerald-100">applications.wes.org</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Right: Clean Applicant Quick Actions -->
+        <div class="flex items-center space-x-2 text-xs shrink-0">
+          <button
+            type="button"
+            onclick="switchView('profile')"
+            class="hidden sm:inline-flex items-center space-x-2 font-semibold px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 transition cursor-pointer"
+          >
+            <span class="w-5 h-5 rounded-full bg-white text-[#156d43] font-bold text-[10px] flex items-center justify-center lowercase">
+              mt
+            </span>
+            <span id="header-user-name">mouad taoulilit</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="logoutToSignIn()"
+            class="font-semibold px-3.5 py-1.5 rounded-full border border-white/40 hover:bg-white/15 transition cursor-pointer"
+          >
+            Account Sign-In
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Sub-Header (Visible on narrow viewports) -->
+    <div id="mobile-subbar" class="bg-white px-4 py-2.5 flex items-center justify-between border-b border-gray-200">
+      <button
+        type="button"
+        onclick="openDrawer()"
+        class="inline-flex items-center space-x-2 text-xs font-bold text-[#156d43] bg-emerald-50 hover:bg-emerald-100 px-3 py-2 rounded-lg transition"
+      >
+        <span>☰ Menu</span>
+      </button>
+
+      <button
+        type="button"
+        onclick="showToast('Active Application: Canada Immigration (11-16-2026)')"
+        class="bg-[#8c8c8c] hover:bg-[#787878] text-white font-semibold text-xs px-4 py-2 rounded-full transition"
+      >
+        + Application
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         DESKTOP BODY WRAPPER (Persistent Left Sidebar + Main Content Area)
+         ===================================================================== -->
+    <div class="flex-1 flex w-full max-w-[1360px] mx-auto">
+      <!-- Persistent Left Sidebar on Desktop (>= 900px) -->
+      <aside id="desktop-sidebar" aria-label="Primary Navigation">
+        <div class="p-5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-gray-400 px-3 mb-2">
+            Navigation
+          </div>
+
+          <nav class="space-y-1.5">
+            <button
+              type="button"
+              id="side-link-dashboard"
+              onclick="switchView('dashboard')"
+              class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left font-bold text-[15px] bg-emerald-50 text-[#156d43] border-l-4 border-[#1c8754] transition cursor-pointer"
+            >
+              <span>Dashboard</span>
+              <span class="text-xs bg-[#1c8754] text-white px-2 py-0.5 rounded-full">1</span>
+            </button>
+
+            <button
+              type="button"
+              id="side-link-profile"
+              onclick="switchView('profile')"
+              class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left font-semibold text-[15px] text-gray-700 hover:bg-gray-50 hover:text-[#156d43] border-l-4 border-transparent transition cursor-pointer"
+            >
+              <span>My Profile</span>
+            </button>
+
+            <button
+              type="button"
+              id="side-link-packages"
+              onclick="switchView('packages')"
+              class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left font-semibold text-[15px] text-gray-700 hover:bg-gray-50 hover:text-[#156d43] border-l-4 border-transparent transition cursor-pointer"
+            >
+              <span>Resources</span>
+            </button>
+          </nav>
+
+          <!-- Processing & Dispatch Summary Box in Sidebar -->
+          <div class="mt-6 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 text-xs space-y-1.5">
+            <div class="font-bold text-[#156d43] flex items-center justify-between">
+              <span>Processing Status</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">In Progress</span>
+            </div>
+            <p class="text-gray-700 leading-relaxed">
+              Status: <strong>In Progress — Processing</strong>
+            </p>
+            <p class="text-gray-700 leading-relaxed">
+              Turnaround: <strong>3 months</strong> dispatch back to <strong>Algeria</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sidebar Bottom User Badge & Logout -->
+        <div class="p-5 border-t border-gray-100 flex flex-col items-center text-center">
+          <button
+            type="button"
+            onclick="switchView('profile')"
+            class="w-14 h-14 rounded-full bg-[#d8d8d8] flex items-center justify-center mb-2.5 hover:ring-2 hover:ring-[#1c8754] transition cursor-pointer"
+          >
+            <span id="side-initials" class="text-[20px] font-bold text-[#222222] lowercase">mt</span>
+          </button>
+          <div id="side-name" class="text-[15px] font-bold text-[#222222]">mouad taoulilit</div>
+          <div id="side-email" class="text-xs text-gray-500 mt-0.5 mb-4 break-all">
+            mouad.taoulilit@etu.univ-batna2.dz
+          </div>
+
+          <button
+            type="button"
+            onclick="logoutToSignIn()"
+            style="border: 2px solid #1c8754;"
+            class="w-full py-2.5 rounded-full text-[#156d43] font-bold text-sm bg-white hover:bg-[#1c8754] hover:text-white transition cursor-pointer"
+          >
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- ===================================================================
+           MAIN CONTENT WORKSPACE
+           =================================================================== -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <!-- VIEW 1: DASHBOARD -->
+        <main id="view-dashboard" class="flex-1 flex flex-col justify-between">
+          <div class="p-4 lg:p-7 space-y-6">
+            <!-- Top Welcome & + Application Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white wes-card rounded-2xl px-5 py-4">
+              <div class="flex items-center space-x-3">
+                <button
+                  type="button"
+                  onclick="showToast('Active Application: Canada Immigration (11-16-2026)')"
+                  class="bg-[#8c8c8c] hover:bg-[#787878] active:scale-95 text-white font-semibold text-sm px-5 py-2.5 rounded-full transition shadow-sm cursor-pointer"
+                >
+                  + Application
+                </button>
+                <span class="hidden md:inline-block text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                  Estimated 3-Month Processing &amp; Dispatch to Algeria
+                </span>
+              </div>
+
+              <div class="text-sm text-gray-600">
+                Welcome, <strong id="dashboard-welcome-name" class="text-[#222222] font-bold">mouad taoulilit</strong>
+              </div>
+            </div>
+
+            <!-- Main Application Card: My Applications (1) -->
+            <section class="wes-card rounded-2xl p-5 lg:p-6 relative">
+              <!-- Card Header -->
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex items-center space-x-3.5">
+                  <div class="w-11 h-11 rounded-full bg-[#1c8754] flex items-center justify-center shrink-0 shadow-sm">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L12 14l-4 1 1-4 7.5-7.5z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h1 class="text-[20px] font-bold text-[#222222] tracking-tight">
+                      My Applications (1)
+                    </h1>
+                    <p class="text-xs text-gray-500">World Education Services Credential Evaluation</p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="showToast('Active Application: Canada Immigration')"
+                  class="bg-[#8c8c8c] hover:bg-[#787878] active:scale-95 text-white font-semibold text-sm px-5 py-2.5 rounded-full transition cursor-pointer"
+                >
+                  + Application
+                </button>
+              </div>
+
+              <!-- Application Detail & Transactions Grid on Desktop -->
+              <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+                <!-- Left/Main Application Details + 3-Month Algeria Processing Notice -->
+                <div class="xl:col-span-7 border border-gray-200/90 rounded-2xl p-5 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+                  <div class="flex items-start space-x-4">
+                    <div class="mt-0.5 shrink-0 text-[#1c8754]">
+                      <svg width="46" height="36" viewBox="0 0 44 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="1.5" y="1.5" width="41" height="31" rx="2.5" stroke="#1c8754" stroke-width="2" />
+                        <circle cx="14" cy="13" r="4" stroke="#1c8754" stroke-width="1.8" />
+                        <path d="M7.5 25C7.5 21.5 10.4 19 14 19C17.6 19 20.5 21.5 20.5 25" stroke="#1c8754" stroke-width="1.8" stroke-linecap="round" />
+                        <line x1="25" y1="13" x2="36" y2="13" stroke="#1c8754" stroke-width="2" stroke-linecap="round" />
+                        <line x1="25" y1="20" x2="36" y2="20" stroke="#1c8754" stroke-width="2" stroke-linecap="round" />
+                      </svg>
+                    </div>
+
+                    <div class="flex-1 min-w-0">
+                      <div class="text-[13px] font-semibold text-[#222222] tabular-nums">
+                        Application 11-16-2026
+                      </div>
+                      <div class="text-[18px] font-semibold text-[#222222] mt-0.5">
+                        Canada Immigration
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Processing Status & 3-Month Dispatch to Algeria Banner -->
+                  <div class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                      <span class="text-xs font-bold uppercase tracking-wider text-[#156d43]">
+                        Application Status &amp; Return Dispatch
+                      </span>
+                      <span class="inline-flex items-center space-x-1.5 text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300/80">
+                        <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+                        <span>In Progress — Processing</span>
+                      </span>
+                    </div>
+
+                    <p class="text-[13.5px] text-[#222222] leading-relaxed">
+                      Your evaluation application is currently <strong>In Progress — Processing</strong>. The estimated processing and dispatch turnaround is <strong>3 months</strong> to send your completed package back to <strong>Algeria</strong>.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
+                      <div class="bg-white rounded-lg p-2.5 border border-emerald-100">
+                        <div class="text-gray-500">Current Status</div>
+                        <div class="font-bold text-[#156d43] mt-0.5">In Progress — Processing</div>
+                      </div>
+                      <div class="bg-white rounded-lg p-2.5 border border-emerald-100">
+                        <div class="text-gray-500">Estimated Time</div>
+                        <div class="font-bold text-[#222222] mt-0.5 tabular-nums">3 Months</div>
+                      </div>
+                      <div class="bg-white rounded-lg p-2.5 border border-emerald-100">
+                        <div class="text-gray-500">Return Destination</div>
+                        <div class="font-bold text-[#222222] mt-0.5">Algeria</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Balance Due & 3-Dot Toggle -->
+                  <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-end space-x-2 tabular-nums">
+                    <div class="text-[15px] font-semibold text-[#156d43]">
+                      <span>Balance Due:</span>
+                      <span class="ml-1 font-bold">$634 USD</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onclick="toggleTransactionsBox()"
+                      title="Toggle Transactions Panel"
+                      aria-label="Toggle Transactions Panel"
+                      class="p-2 rounded-full hover:bg-gray-100 active:scale-90 transition text-[#1c8754] cursor-pointer"
+                    >
+                      <svg width="8" height="22" viewBox="0 0 8 22" fill="currentColor">
+                        <circle cx="4" cy="4" r="2.3" />
+                        <circle cx="4" cy="11" r="2.3" />
+                        <circle cx="4" cy="18" r="2.3" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Right/Nested Transactions Panel -->
+                <div class="xl:col-span-5">
+                  <div
+                    id="transactions-box"
+                    class="bg-white rounded-2xl p-5 border border-gray-200/90 shadow-[0_3px_14px_rgba(0,0,0,0.05)]"
+                  >
+                    <div class="flex items-center justify-between mb-4">
+                      <h2 class="text-[17px] font-bold text-[#111111]">
+                        Transactions
+                      </h2>
+                    </div>
+
+                    <div id="transactions-list" class="space-y-4 tabular-nums">
+                      <!-- Populated dynamically -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Quick Summary Cards Row -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Card 1: Evaluation & Fees -->
+              <div
+                onclick="switchView('packages')"
+                class="wes-card rounded-2xl p-5 flex flex-col items-start cursor-pointer hover:border-[#1c8754] hover:shadow-md transition"
+              >
+                <div class="w-14 h-11 rounded-full bg-[#0097a7] flex items-center justify-center mb-3.5">
+                  <span class="text-white text-2xl font-light">$</span>
+                </div>
+                <h3 class="text-[17px] font-semibold text-[#222222]">
+                  Evaluation &amp; Fees
+                </h3>
+                <p class="text-xs text-gray-500 mt-1">ICAP (US$350) &amp; Secure File Transfer ($284 USD)</p>
+                <span class="mt-3 text-xs text-[#156d43] font-bold">View Packages →</span>
+              </div>
+
+              <!-- Card 2: Required Documents -->
+              <div
+                onclick="switchView('documents')"
+                class="wes-card rounded-2xl p-5 flex flex-col items-start cursor-pointer hover:border-[#6a1b9a] hover:shadow-md transition"
+              >
+                <div class="w-14 h-11 rounded-full bg-[#6a1b9a] flex items-center justify-center mb-3.5">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <line x1="8" y1="9" x2="13" y2="9"></line>
+                    <line x1="8" y1="13" x2="16" y2="13"></line>
+                    <circle cx="15" cy="17" r="1.5"></circle>
+                  </svg>
+                </div>
+                <h3 class="text-[17px] font-semibold text-[#222222]">
+                  Required Documents
+                </h3>
+                <p class="text-xs text-gray-500 mt-1">Academic transcripts &amp; verification checklist</p>
+                <span class="mt-3 text-xs text-[#156d43] font-bold">See Checklist →</span>
+              </div>
+
+              <!-- Card 3: 3-Month Dispatch to Algeria -->
+              <div class="wes-card rounded-2xl p-5 flex flex-col items-start border-l-4 border-l-[#1c8754]">
+                <div class="w-14 h-11 rounded-full bg-[#1c8754]/10 text-[#156d43] flex items-center justify-center mb-3.5 font-bold text-sm">
+                  3M
+                </div>
+                <h3 class="text-[17px] font-semibold text-[#222222]">
+                  3-Month Dispatch to Algeria
+                </h3>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  Status: In Progress — Processing. Estimated 3 months to send back to Algeria.
+                </p>
+                <span class="mt-3 text-xs text-[#156d43] font-bold">Destination: Algeria</span>
+              </div>
+            </section>
+          </div>
+
+          <!-- Footer -->
+          <footer class="bg-[#222222] text-[#E5E5E5] px-6 py-7 text-[13.5px] mt-auto">
+            <div class="max-w-[1360px] mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div class="space-y-2">
+                <p class="leading-relaxed">
+                  © 2026 World Education Services. All Rights Reserved
+                </p>
+                <div class="flex flex-wrap items-center gap-5 text-[#D0D0D0]">
+                  <a href="#terms" onclick="event.preventDefault(); showToast('Terms and Conditions')" class="hover:underline">
+                    Terms and Conditions
+                  </a>
+                  <a href="#privacy" onclick="event.preventDefault(); showToast('Privacy Policy')" class="hover:underline">
+                    Privacy Policy
+                  </a>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="showToast('Cookie Preferences: Essential cookies enabled')"
+                aria-label="Cookie Preferences"
+                class="w-9 h-9 rounded-full bg-white text-[#222222] flex items-center justify-center shadow-md hover:scale-105 transition self-start sm:self-auto cursor-pointer"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path>
+                  <circle cx="8.5" cy="10.5" r="1" fill="currentColor" />
+                  <circle cx="10.5" cy="15.5" r="1" fill="currentColor" />
+                  <circle cx="15.5" cy="14.5" r="1" fill="currentColor" />
+                </svg>
+              </button>
+            </div>
+          </footer>
+        </main>
+
+        <!-- VIEW 2: MY PROFILE -->
+        <main id="view-profile" class="flex-1 hidden flex-col justify-between">
+          <div class="p-4 lg:p-7 space-y-5 max-w-4xl w-full">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button
+                type="button"
+                onclick="showToast('Preferences: Language set to English')"
+                class="wes-card rounded-2xl px-6 py-5 flex items-center justify-between hover:bg-gray-50 transition text-left cursor-pointer"
+              >
+                <span class="text-[17px] font-bold text-[#1d70b8]">Preferences</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c8754" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                onclick="showToast('WES Support Reference: #WES-2026-8841')"
+                class="wes-card rounded-2xl px-6 py-5 flex items-center justify-between hover:bg-gray-50 transition text-left cursor-pointer"
+              >
+                <span class="text-[17px] font-bold text-[#1d70b8]">Contact Us</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c8754" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div class="wes-card rounded-2xl px-6 py-8 flex flex-col items-center text-center">
+              <div class="relative mb-4">
+                <div class="w-[76px] h-[76px] rounded-full bg-[#d8d8d8] flex items-center justify-center">
+                  <span id="profile-initials" class="text-[25px] font-bold text-[#222222] tracking-tight lowercase">
+                    mt
+                  </span>
+                </div>
+                <div
+                  title="Applicant Profile"
+                  class="w-6 h-6 rounded-full bg-[#1c8754] text-white text-xs font-bold flex items-center justify-center absolute -top-0.5 -right-1 shadow-sm border-2 border-white"
+                >
+                  ?
+                </div>
+              </div>
+
+              <h2 id="profile-name" class="text-[20px] font-bold text-[#222222]">
+                mouad taoulilit
+              </h2>
+
+              <p id="profile-email" class="text-[14.5px] text-[#444444] mt-1 break-all">
+                mouad.taoulilit@etu.univ-batna2.dz
+              </p>
+
+              <div class="mt-5 space-y-1.5 text-[15px] text-[#222222]">
+                <div>
+                  <span class="font-bold">Date of Birth:</span>
+                  <span class="ml-1">March 11, 2005</span>
+                </div>
+                <div>
+                  <span class="font-bold">Account Created:</span>
+                  <span class="ml-1">November 02, 2026</span>
+                </div>
+              </div>
+
+              <div class="mt-7">
+                <button
+                  type="button"
+                  onclick="showToast('Opening WES Applicant Support...')"
+                  class="text-[#1c8754] font-bold text-[15px] hover:underline cursor-pointer"
+                >
+                  Contact Us
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="bg-[#222222] text-[#E5E5E5] px-6 py-6 text-[13.5px] mt-auto">
+            <p>© 2026 World Education Services. All Rights Reserved</p>
+          </footer>
+        </main>
+
+        <!-- VIEW 3: RESOURCES / PACKAGES -->
+        <main id="view-packages" class="flex-1 hidden flex-col justify-between">
+          <div class="p-4 lg:p-7 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="w-full sm:w-96 relative">
+                <select
+                  id="package-filter"
+                  onchange="filterPackageView(this.value)"
+                  class="w-full appearance-none bg-white border-2 border-[#333333] rounded-full px-5 py-2.5 text-sm font-medium text-[#222222] focus:outline-none focus:border-[#1c8754]"
+                >
+                  <option value="all">Recommended Packages (All)</option>
+                  <option value="icap">WES ICAP Evaluation — US$350</option>
+                  <option value="transfer">Document &amp; File Sending to Canada — Secure File Transfer ($284 USD)</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#222222]">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="switchView('dashboard')"
+                class="self-start sm:self-auto px-4 py-2 rounded-full border border-[#1c8754] text-[#156d43] font-semibold text-xs hover:bg-[#1c8754] hover:text-white transition cursor-pointer"
+              >
+                ← Back to Dashboard
+              </button>
+            </div>
+
+            <!-- Side-by-side Cards on Desktop -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+              <!-- ICAP Package Card -->
+              <article id="icap-card" class="bg-[#bce0fd] rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <h2 class="font-serif-wes text-[32px] font-semibold text-[#111111] tracking-tight leading-none">
+                    ICAP
+                  </h2>
+                  <span class="bg-[#1d70b8] text-white text-[13px] font-semibold px-4 py-1.5 rounded-full">
+                    Recommended
+                  </span>
+                </div>
+
+                <div class="text-[34px] font-normal text-[#111111] mb-5 tabular-nums">
+                  US$350
+                </div>
+
+                <h3 class="text-[16px] font-bold text-[#111111] mb-3">Features</h3>
+
+                <ul class="divide-y divide-[#9AC7EC] text-[14.5px] text-[#1A2530]">
+                  <li class="py-3 flex items-start space-x-3">
+                    <span class="w-5 h-5 rounded-full bg-[#1d70b8] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs">✓</span>
+                    <span>Verified transcripts stored and sent to institutions</span>
+                  </li>
+                  <li class="py-3 flex items-start space-x-3">
+                    <span class="w-5 h-5 rounded-full bg-[#1d70b8] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs">✓</span>
+                    <span>Evaluation of official documents</span>
+                  </li>
+                  <li class="py-3 flex items-start space-x-3">
+                    <span class="w-5 h-5 rounded-full bg-[#1d70b8] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs">✓</span>
+                    <span>Lists of all subjects completed at the post-secondary level</span>
+                  </li>
+                  <li class="py-3 flex items-start space-x-3">
+                    <span class="w-5 h-5 rounded-full bg-[#1d70b8] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs">✓</span>
+                    <span>Canadian semester credit and grade equivalent for each course</span>
+                  </li>
+                  <li class="py-3 flex items-start space-x-3">
+                    <span class="w-5 h-5 rounded-full bg-[#1d70b8] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs">✓</span>
+                    <span>Canadian grade point average (GPA) on 4.0 scale</span>
+                  </li>
+                </ul>
+
+                <button
+                  type="button"
+                  onclick="showToast('WES ICAP (US$350) selected on application')"
+                  class="mt-5 w-full bg-[#77B298] hover:bg-[#66A187] text-white font-semibold text-[15px] py-3.5 rounded-full flex items-center justify-center space-x-2 transition cursor-pointer"
+                >
+                  <span class="w-5 h-5 rounded-full border-2 border-white flex items-center justify-center text-xs">✓</span>
+                  <span>Done</span>
+                </button>
+
+                <p class="mt-4 text-[12.5px] text-[#222222] leading-relaxed">
+                  Note: Price does not include delivery fees, additional fees, or a 13% Harmonized Sales Tax (HST).
+                </p>
+              </article>
+
+              <!-- Secure File Transfer Package Card -->
+              <article id="transfer-card" class="bg-[#bce0fd] rounded-2xl p-6 shadow-sm">
+                <div class="text-[16.5px] text-[#1A2530] leading-snug mb-2">
+                  Document &amp; File Sending to Canada
+                </div>
+
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <h2 class="font-serif-wes text-[31px] font-medium text-[#111111] leading-tight">
+                    Secure File<br />Transfer
+                  </h2>
+                  <span class="bg-[#1d70b8] text-white text-[13px] font-semibold px-4 py-1.5 rounded-full mt-1 shrink-0">
+                    Recommended
+                  </span>
+                </div>
+
+                <div class="text-[32px] font-normal text-[#111111] mb-5 tabular-nums">
+                  $284 USD
+                </div>
+
+                <h3 class="text-[16px] font-bold text-[#111111] mb-3">Features</h3>
+
+                <ul class="divide-y divide-[#9AC7EC] text-[14.5px] text-[#1A2530]">
+                  <li class="py-3 flex items-start space-x-3">
+                    <span class="w-5 h-5 rounded-full bg-[#1d70b8] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs">✓</span>
+                    <span>Secure uploading and transmission of academic/official files</span>
+                  </li>
+                  <li class="py-3 flex items-start space-x-3">
+                    <span class="w-5 h-5 rounded-full bg-[#1d70b8] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs">✓</span>
+                    <span>Digital delivery directly to Canadian institutions and organizations</span>
+                  </li>
+                  <li class="py-3 flex items-start space-x-3">
+                    <span class="w-5 h-5 rounded-full bg-[#1d70b8] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs">✓</span>
+                    <span>Verified tracking of all uploaded and sent documents</span>
+                  </li>
+                  <li class="py-3 flex items-start space-x-3">
+                    <span class="w-5 h-5 rounded-full bg-[#1d70b8] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs">✓</span>
+                    <span>Compliant with Canadian digital evaluation standards</span>
+                  </li>
+                  <li class="py-3 flex items-start space-x-3">
+                    <span class="w-5 h-5 rounded-full bg-[#1d70b8] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs">✓</span>
+                    <span>Full receipt and delivery confirmation for your records</span>
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <footer class="bg-[#222222] text-[#E5E5E5] px-6 py-6 text-[13.5px] mt-auto">
+            <p>© 2026 World Education Services. All Rights Reserved</p>
+          </footer>
+        </main>
+
+        <!-- VIEW 4: REQUIRED DOCUMENTS -->
+        <main id="view-documents" class="flex-1 hidden flex-col justify-between">
+          <div class="p-4 lg:p-7 space-y-5 max-w-4xl w-full">
+            <div class="wes-card rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-11 h-11 rounded-full bg-[#6a1b9a] flex items-center justify-center text-white">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 class="text-[19px] font-bold text-[#222222]">Required Documents</h2>
+                    <p class="text-xs text-gray-500">Status: In Progress — Processing • Estimated 3 Months Dispatch to Algeria</p>
+                  </div>
+                </div>
+                <button type="button" onclick="switchView('dashboard')" class="text-sm font-bold text-[#156d43] hover:underline cursor-pointer">
+                  ← Back
+                </button>
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div class="p-4 rounded-xl border border-gray-200 bg-gray-50">
+                  <div class="flex items-center justify-between">
+                    <span class="font-semibold text-[#222222]">1. Academic Transcript</span>
+                    <span class="text-xs bg-emerald-100 text-[#156d43] font-semibold px-2.5 py-0.5 rounded-full">In Progress</span>
+                  </div>
+                  <p class="text-gray-600 text-xs mt-1">Official academic record under evaluation; estimated 3 months turnaround with dispatch to Algeria.</p>
+                </div>
+
+                <div class="p-4 rounded-xl border border-gray-200 bg-gray-50">
+                  <div class="flex items-center justify-between">
+                    <span class="font-semibold text-[#222222]">2. Degree / Diploma Certificate</span>
+                    <span class="text-xs bg-emerald-100 text-[#156d43] font-semibold px-2.5 py-0.5 rounded-full">Verified</span>
+                  </div>
+                  <p class="text-gray-600 text-xs mt-1">Included in Canada Immigration application package.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="bg-[#222222] text-[#E5E5E5] px-6 py-6 text-[13.5px] mt-auto">
+            <p>© 2026 World Education Services. All Rights Reserved</p>
+          </footer>
+        </main>
+
+        <!-- VIEW 5: ACCOUNT SIGN-IN PORTAL -->
+        <main id="view-login" class="flex-1 hidden flex-col justify-between">
+          <div class="p-4 lg:p-7 max-w-2xl w-full">
+            <div class="wes-card rounded-2xl p-6">
+              <div class="flex items-center space-x-3 mb-2">
+                <div class="w-10 h-10 rounded-full bg-[#1c8754]/10 text-[#1c8754] flex items-center justify-center shrink-0">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h1 class="text-[19px] font-bold text-[#222222] leading-tight">Sign in to your WES Account</h1>
+                  <p class="text-xs text-gray-500">applications.wes.org</p>
+                </div>
+              </div>
+
+              <div class="mt-4 p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex items-center space-x-3">
+                <div class="w-11 h-11 rounded-full bg-[#d8d8d8] flex items-center justify-center font-bold text-[#222222] text-sm lowercase shrink-0">
+                  <span id="signin-avatar-initials">mt</span>
+                </div>
+                <div class="min-w-0">
+                  <div id="signin-avatar-name" class="text-sm font-bold text-[#222222] truncate">mouad taoulilit</div>
+                  <div id="signin-avatar-email" class="text-xs text-gray-500 truncate">mouad.taoulilit@etu.univ-batna2.dz</div>
+                </div>
+              </div>
+
+              <form onsubmit="handleSignInSubmit(event)" class="mt-5 space-y-4">
+                <div>
+                  <label for="signin-email" class="block text-xs font-semibold text-gray-700 mb-1.5">Email Address</label>
+                  <input
+                    id="signin-email"
+                    type="email"
+                    value="mouad.taoulilit@etu.univ-batna2.dz"
+                    required
+                    class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm text-[#222222] focus:outline-none focus:border-[#1c8754]"
+                  />
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="signin-password" class="block text-xs font-semibold text-gray-700">Password</label>
+                    <button
+                      type="button"
+                      onclick="showToast('Password reset instructions sent')"
+                      class="text-xs font-semibold text-[#156d43] hover:underline cursor-pointer"
+                    >
+                      Forgot Password?
+                    </button>
+                  </div>
+                  <input
+                    id="signin-password"
+                    type="password"
+                    value="••••••••••••"
+                    required
+                    class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm text-[#222222] focus:outline-none focus:border-[#1c8754]"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full py-3 rounded-full bg-[#1c8754] hover:bg-[#156d43] text-white font-bold text-sm shadow-sm transition cursor-pointer"
+                >
+                  Sign In
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <footer class="bg-[#222222] text-[#E5E5E5] px-6 py-6 text-[13.5px] mt-auto">
+            <p>© 2026 World Education Services. All Rights Reserved</p>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <!-- Floating Green Chat Bubble -->
+    <button
+      type="button"
+      onclick="showToast('WES Support: Application in processing (~3 months dispatch to Algeria)')"
+      aria-label="Open WES Chat"
+      class="fixed right-5 bottom-5 z-30 w-12 h-12 rounded-full bg-[#1c8754] hover:bg-[#156d43] text-white shadow-lg flex items-center justify-center transition cursor-pointer"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+        <path d="M12 2C6.48 2 2 6.03 2 11c0 2.76 1.39 5.22 3.57 6.86L4.5 22l4.42-2.21C9.9 20.08 10.93 20.25 12 20.25c5.52 0 10-4.03 10-9S17.52 2 12 2z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       SLIDE-OVER NAVIGATION DRAWER (#navDrawer)
+       ===================================================================== -->
+  <div id="drawerBackdrop" onclick="closeDrawer()" class="drawer-backdrop"></div>
+
+  <aside id="navDrawer" aria-hidden="true">
+    <div class="pt-5">
+      <div class="px-5 flex items-center justify-between mb-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Menu</span>
+        <button
+          id="closeDrawerBtn"
+          type="button"
+          onclick="closeDrawer()"
+          aria-label="Close navigation menu"
+          class="p-2 text-[#1c8754] hover:bg-gray-100 rounded-full transition cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" style="pointer-events: none;">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="space-y-1.5">
+        <button
+          type="button"
+          id="drawer-link-dashboard"
+          onclick="switchView('dashboard'); closeDrawer();"
+          class="w-full flex items-center px-6 py-3.5 text-left font-bold text-[17px] text-[#156d43] border-l-[3px] border-[#1c8754] transition cursor-pointer"
+        >
+          Dashboard
+        </button>
+
+        <button
+          type="button"
+          id="drawer-link-profile"
+          onclick="switchView('profile'); closeDrawer();"
+          class="w-full flex items-center px-6 py-3.5 text-left font-bold text-[17px] text-[#156d43] border-l-[3px] border-transparent hover:bg-gray-50 transition cursor-pointer"
+        >
+          My Profile
+        </button>
+
+        <button
+          type="button"
+          id="drawer-link-packages"
+          onclick="switchView('packages'); closeDrawer();"
+          class="w-full flex items-center px-6 py-3.5 text-left font-bold text-[17px] text-[#156d43] border-l-[3px] border-transparent hover:bg-gray-50 transition cursor-pointer"
+        >
+          Resources
+        </button>
+      </nav>
+    </div>
+
+    <div class="px-6 pb-7 flex flex-col items-center text-center relative">
+      <div
+        onclick="closeDrawer(); switchView('profile');"
+        class="w-[70px] h-[70px] rounded-full bg-[#d8d8d8] flex items-center justify-center mb-3 cursor-pointer hover:opacity-90 transition"
+      >
+        <span id="drawer-initials" class="text-[23px] font-bold text-[#222222] lowercase">mt</span>
+      </div>
+
+      <div id="drawer-name" class="text-[17.5px] font-bold text-[#222222]">
+        mouad taoulilit
+      </div>
+      <div id="drawer-email" class="text-[13px] text-[#555555] mt-0.5 mb-7 break-all">
+        mouad.taoulilit@etu.univ-batna2.dz
+      </div>
+
+      <button
+        type="button"
+        onclick="logoutToSignIn()"
+        style="border: 2px solid #1c8754;"
+        class="w-full py-3 rounded-full text-[#156d43] font-bold text-[15.5px] bg-white hover:bg-[#1c8754] hover:text-white transition cursor-pointer"
+      >
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Banner -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] bg-gray-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap"
+  ></div>
+
+  <script>
+    const PORTAL_DATA = {
+      userName: "mouad taoulilit",
+      userEmail: "mouad.taoulilit@etu.univ-batna2.dz",
+      transactions: [
+        {
+          title: "WES Transaction - 16-11-2026 - 17:54:36",
+          statusLabel: "Completed Payment:",
+          amount: "$350 USD"
+        },
+        {
+          title: "DHL Transaction - 17-11-2026 - 14:42",
+          statusLabel: "Completed Payment:",
+          amount: "$284 USD"
+        }
+      ]
+    };
+
+    function deriveLowercaseInitials(fullName) {
+      const words = String(fullName || "")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      if (words.length === 0) return "mt";
+      if (words.length === 1) return words[0].slice(0, 2).toLowerCase();
+      return (words[0][0] + words[words.length - 1][0]).toLowerCase();
+    }
+
+    function openDrawer() {
+      const drawer = document.getElementById("navDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      if (!drawer || !backdrop) return;
+      backdrop.classList.add("open");
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDrawer() {
+      const drawer = document.getElementById("navDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      if (!drawer || !backdrop) return;
+      drawer.classList.remove("open");
+      backdrop.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderTransactions() {
+      const container = document.getElementById("transactions-list");
+      if (!container) return;
+      container.innerHTML = "";
+
+      PORTAL_DATA.transactions.forEach((tx) => {
+        const item = document.createElement("div");
+        item.className = "flex items-start space-x-3";
+        item.innerHTML = `
+          <div class="relative shrink-0 mt-0.5">
+            <div class="w-9 h-9 rounded-full border-2 border-[#1c8754] text-[#1c8754] flex items-center justify-center font-semibold text-[16px]">
+              $
+            </div>
+            <span class="w-4 h-4 rounded-full bg-[#1c8754] text-white text-[10px] font-bold flex items-center justify-center absolute -top-1 -right-1 border border-white">
+              ✓
+            </span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-[14px] font-medium text-[#222222] leading-snug">
+              ${escapeHtml(tx.title)}
+            </div>
+            <div class="text-[13px] text-[#333333] mt-1">
+              <span>${escapeHtml(tx.statusLabel)}</span>
+              <strong class="font-bold text-[#111111] ml-1">${escapeHtml(tx.amount)}</strong>
+            </div>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function syncProfileIdentity() {
+      const initials = deriveLowercaseInitials(PORTAL_DATA.userName);
+      const welcomeEl = document.getElementById("dashboard-welcome-name");
+      const headerNameEl = document.getElementById("header-user-name");
+      const profileNameEl = document.getElementById("profile-name");
+      const profileEmailEl = document.getElementById("profile-email");
+      const profileInitEl = document.getElementById("profile-initials");
+
+      if (welcomeEl) welcomeEl.textContent = PORTAL_DATA.userName;
+      if (headerNameEl) headerNameEl.textContent = PORTAL_DATA.userName;
+      if (profileNameEl) profileNameEl.textContent = PORTAL_DATA.userName;
+      if (profileEmailEl) profileEmailEl.textContent = PORTAL_DATA.userEmail;
+      if (profileInitEl) profileInitEl.textContent = initials;
+
+      ["side", "drawer", "signin-avatar"].forEach((prefix) => {
+        const initEl = document.getElementById(prefix + "-initials");
+        const nameEl = document.getElementById(prefix + "-name");
+        const emailEl = document.getElementById(prefix + "-email");
+        if (initEl) initEl.textContent = initials;
+        if (nameEl) nameEl.textContent = PORTAL_DATA.userName;
+        if (emailEl) emailEl.textContent = PORTAL_DATA.userEmail;
+      });
+    }
+
+    function logoutToSignIn() {
+      closeDrawer();
+      switchView("login");
+    }
+
+    function handleSignInSubmit(event) {
+      event.preventDefault();
+      switchView("dashboard");
+      showToast("Signed in to WES Portal");
+    }
+
+    function switchView(viewName) {
+      const views = ["view-dashboard", "view-profile", "view-packages", "view-documents", "view-login"];
+      views.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add("hidden");
+          el.classList.remove("flex");
+        }
+      });
+
+      const activeView = document.getElementById("view-" + viewName);
+      if (activeView) {
+        activeView.classList.remove("hidden");
+        activeView.classList.add("flex");
+      }
+
+      ["dashboard", "profile", "packages"].forEach((key) => {
+        const sideLink = document.getElementById("side-link-" + key);
+        if (sideLink) {
+          if (key === viewName) {
+            sideLink.classList.add("bg-emerald-50", "text-[#156d43]", "font-bold", "border-[#1c8754]");
+            sideLink.classList.remove("text-gray-700", "font-semibold", "border-transparent");
+          } else {
+            sideLink.classList.remove("bg-emerald-50", "text-[#156d43]", "font-bold", "border-[#1c8754]");
+            sideLink.classList.add("text-gray-700", "font-semibold", "border-transparent");
+          }
+        }
+
+        const drawerLink = document.getElementById("drawer-link-" + key);
+        if (drawerLink) {
+          if (key === viewName) {
+            drawerLink.classList.add("border-[#1c8754]");
+            drawerLink.classList.remove("border-transparent");
+          } else {
+            drawerLink.classList.remove("border-[#1c8754]");
+            drawerLink.classList.add("border-transparent");
+          }
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleTransactionsBox() {
+      const box = document.getElementById("transactions-box");
+      if (box) box.classList.toggle("hidden");
+    }
+
+    function filterPackageView(mode) {
+      const icap = document.getElementById("icap-card");
+      const transfer = document.getElementById("transfer-card");
+      if (!icap || !transfer) return;
+      icap.classList.toggle("hidden", mode === "transfer");
+      transfer.classList.toggle("hidden", mode === "icap");
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const banner = document.getElementById("toast-banner");
+      if (!banner) return;
+      banner.textContent = message;
+      banner.classList.remove("opacity-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add("opacity-0");
+      }, 2600);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      syncProfileIdentity();
+      renderTransactions();
+
+      const hamburger = document.getElementById("hamburgerBtn");
+      const closeBtn = document.getElementById("closeDrawerBtn");
+      const backdrop = document.getElementById("drawerBackdrop");
+
+      if (hamburger) {
+        hamburger.addEventListener("click", (e) => {
+          e.preventDefault();
+          openDrawer();
+        });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          closeDrawer();
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener("click", () => {
+          closeDrawer();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+```
